@@ -1,0 +1,78 @@
+Configuración del Router R4
+
+Primero se accede al modo de configuración:
+
+enable
+configure terminal
+hostname R4
+
+Configuración de Interfaces
+Enlace WAN (Serial)
+interface Serial0/0/0
+ ip address 192.168.100.9 255.255.255.252
+ no shutdown
+
+ Interfaz troncal
+interface GigabitEthernet0/1
+ no ip address
+ no shutdown
+
+ Subinterfaces VLAN
+VLAN 300
+interface GigabitEthernet0/1.300
+ encapsulation dot1Q 300
+ ip address 192.168.30.3 255.255.255.0
+ ip helper-address 192.168.100.10
+ standby 1 ip 192.168.30.1
+ standby 1 priority 110
+ standby 1 preempt
+ no shutdown
+VLAN 500
+interface GigabitEthernet0/1.500
+ encapsulation dot1Q 500
+ ip address 192.168.50.3 255.255.255.0
+ ip helper-address 192.168.100.10
+ standby 2 ip 192.168.50.1
+ standby 2 priority 110
+ standby 2 preempt
+ no shutdown
+ VLAN 999 (nativa)
+interface GigabitEthernet0/1.999
+ encapsulation dot1Q 999 native
+ ip address 192.168.99.3 255.255.255.0
+ ip helper-address 192.168.100.10
+ standby 3 ip 192.168.99.1
+ standby 3 priority 110
+ standby 3 preempt
+ no shutdown
+
+ Ruta por defecto
+ip route 0.0.0.0 0.0.0.0 192.168.100.10
+Configuración básica de seguridad
+ Dominio
+ip domain-name campus.local
+ Generación de claves RSA (SSH)
+crypto key generate rsa general-keys
+1024
+
+Configuración de usuarios y acceso remoto
+Creación de usuarios
+username 20250023 privilege 1 secret cisco123
+username opelegrino privilege 15 secret cisco123
+
+Acceso por SSH (VTY)
+line vty 0 4
+ transport input ssh
+ login local
+ exit
+ Activación de SSH
+ip ssh version 2
+
+Seguridad general
+service password-encryption
+enable secret cisco123
+
+ Acceso por consola
+line console 0
+ password cisco123
+ login

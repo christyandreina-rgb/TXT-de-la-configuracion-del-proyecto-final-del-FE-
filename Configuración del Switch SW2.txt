@@ -1,0 +1,116 @@
+Configuración del Switch SW2
+
+Acceso inicial
+enable
+configure terminal
+
+hostname SW2
+
+Creación de VLANs
+vlan 300
+ name Estudiantes
+exit
+
+vlan 500
+ name Academicos
+exit
+
+vlan 999
+ name Nativa-Administrativa
+exit
+
+Configuración de Troncales (EtherChannel)
+
+ Interfaces físicas (Fa0/23 - Fa0/24)
+interface range FastEthernet0/23-24
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 300,500,999
+ channel-group 1 mode active
+ no shutdown
+
+ Port-Channel lógico
+interface Port-channel1
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 300,500,999
+ spanning-tree portfast trunk
+ spanning-tree bpduguard enable
+ no shutdown
+
+Puertos de acceso
+
+ VLAN 300 (Estudiantes)
+interface FastEthernet0/5
+ switchport mode access
+ switchport access vlan 300
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+
+ VLAN 500 (Académicos)
+interface FastEthernet0/9
+ switchport mode access
+ switchport access vlan 500
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+
+VLAN 999 (Administrativa)
+interface FastEthernet0/6
+ switchport mode access
+ switchport access vlan 999
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+
+Uplink (Troncal)
+interface GigabitEthernet0/2
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 300,500,999
+ no shutdown
+
+ Interfaz VLAN (Gestión)
+interface vlan 999
+ ip address 192.168.99.11 255.255.255.0
+ no shutdown
+
+ Gateway por defecto
+ip default-gateway 192.168.99.1
+
+ Configuración de seguridad
+
+Dominio
+ip domain-name campus.local
+
+Claves RSA
+crypto key generate rsa general-keys
+
+Escribe:
+
+1024
+
+ Usuarios
+
+username 20250023 privilege 1 secret cisco123
+username opelegrino privilege 15 secret cisco123
+
+Acceso SSH
+line vty 0 4
+ transport input ssh
+ login local
+ip ssh version 2
+
+Seguridad adicional
+service password-encryption
+enable secret cisco123
+
+ Consola
+line console 0
+ password cisco123
+ login
+
+Guardar configuración
+end
+write memory

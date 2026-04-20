@@ -1,0 +1,76 @@
+Configuración del Router R1
+enable
+configure terminal
+hostname R1
+
+Configuración de Interfaces
+interface GigabitEthernet0/1
+ ip address 192.168.100.1 255.255.255.252
+ no shutdown
+
+Interfaz principal (trunk)
+interface GigabitEthernet0/0
+ no ip address
+ no shutdown
+
+Subinterfaces VLAN
+ VLAN 300
+interface GigabitEthernet0/0.300
+ encapsulation dot1Q 300
+ ip address 192.168.30.2 255.255.255.0
+ ip helper-address 192.168.100.10
+ standby 1 ip 192.168.30.1
+ standby 1 priority 90
+ standby 1 preempt
+ VLAN 500
+interface GigabitEthernet0/0.500
+ encapsulation dot1Q 500
+ ip address 192.168.50.2 255.255.255.0
+ ip helper-address 192.168.100.10
+ standby 2 ip 192.168.50.1
+ standby 2 priority 90
+ standby 2 preempt
+VLAN 999 (nativa)
+interface GigabitEthernet0/0.999
+ encapsulation dot1Q 999 native
+ ip address 192.168.99.2 255.255.255.0
+ ip helper-address 192.168.100.10
+ standby 3 ip 192.168.99.1
+ standby 3 priority 90
+ standby 3 preempt
+
+ Ruta por defecto
+ip route 0.0.0.0 0.0.0.0 192.168.100.2
+Configuración de Seguridad (SSH)
+ip domain-name campus.local
+crypto key generate rsa general-keys
+
+1024
+
+Usuarios
+username 20250023 privilege 1 secret cisco123
+username opelegrino privilege 15 secret cisco123
+
+ Acceso remoto (SSH)
+line vty 0 4
+ transport input ssh
+ login local
+ip ssh version 2
+
+ Seguridad adicional
+service password-encryption
+enable secret cisco123
+ Consola
+line console 0
+ password cisco123
+ login
+ VTY adicional (backup)
+line vty 0 4
+ password cisco123
+ login
+
+ Guardar configuración
+end
+write memory
+
+

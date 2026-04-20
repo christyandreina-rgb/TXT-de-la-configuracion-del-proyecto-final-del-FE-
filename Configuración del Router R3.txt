@@ -1,0 +1,54 @@
+Configuración del Router R3
+
+ Acceso inicial
+enable
+configure terminal
+hostname R3
+
+ Configuración de Interfaces
+Enlace hacia R2
+interface Serial0/0/0
+ ip address 192.168.100.5 255.255.255.252
+ no shutdown
+
+ Red LAN (WLC y AP)
+interface GigabitEthernet0/0
+ ip address 192.168.32.1 255.255.255.0
+ ip helper-address 192.168.32.5
+ no shutdown
+
+Ruta por defecto
+ip route 0.0.0.0 0.0.0.0 192.168.100.6
+ Configuración de seguridad
+
+Dominio
+ip domain-name campus.local
+Claves RSA (SSH)
+crypto key generate rsa general-keys
+
+Cuando lo pida:
+
+1024
+
+ Usuarios
+username 20250023 privilege 1 secret cisco123
+username opelegrino privilege 15 secret cisco123
+
+ Acceso remoto (SSH)
+line vty 0 4
+ transport input ssh
+ login local
+ip ssh version 2
+
+ Seguridad adicional
+service password-encryption
+enable secret Cisco123
+
+Consola
+line console 0
+ password cisco123
+ login
+
+ Guardar configuración
+end
+write memory

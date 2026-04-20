@@ -1,0 +1,100 @@
+Configuración del Switch SW3
+
+ Acceso inicial
+enable
+configure terminal
+hostname SW3
+
+ Creación de VLANs
+vlan 300
+ name Estudiantes
+exit
+
+vlan 500
+ name Academicos
+exit
+
+vlan 999
+ name Nativa-Administrativa
+exit
+
+Interfaz de gestión (SVI)
+interface vlan 999
+ ip address 192.168.32.2 255.255.255.0
+ no shutdown
+
+ Gateway por defecto
+ip default-gateway 192.168.32.1
+
+ Puertos de acceso (todos en VLAN 999)
+ GigabitEthernet
+interface GigabitEthernet0/1
+ switchport mode access
+ switchport access vlan 999
+ spanning-tree portfast
+ no shutdown
+
+interface GigabitEthernet0/2
+ switchport mode access
+ switchport access vlan 999
+ spanning-tree portfast
+ no shutdown
+
+ FastEthernet
+interface FastEthernet0/1
+ switchport mode access
+ switchport access vlan 999
+ spanning-tree portfast
+ no shutdown
+
+interface FastEthernet0/2
+ switchport mode access
+ switchport access vlan 999
+ spanning-tree portfast
+ no shutdown
+
+interface FastEthernet0/3
+ switchport mode access
+ switchport access vlan 999
+ spanning-tree portfast
+ no shutdown
+
+interface FastEthernet0/4
+ switchport mode access
+ switchport access vlan 999
+ spanning-tree portfast
+ no shutdown
+
+ Configuración de seguridad
+ Dominio
+ip domain-name campus.local
+
+ Claves RSA
+crypto key generate rsa general-keys
+
+ Escribe:
+
+1024
+
+ Usuarios
+username 20250023 privilege 1 secret cisco123
+username opelegrino privilege 15 secret cisco123
+
+ Acceso remoto (SSH)
+line vty 0 4
+ transport input ssh
+ login local
+ip ssh version 2
+
+ Seguridad adicional
+service password-encryption
+enable secret Cisco123
+
+Consola
+line console 0
+ password cisco123
+ login
+
+ Guardar configuración
+end
+write memory

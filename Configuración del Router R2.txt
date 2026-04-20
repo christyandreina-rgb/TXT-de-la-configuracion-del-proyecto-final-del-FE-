@@ -1,0 +1,95 @@
+Configuración del Router R2
+
+Acceso inicial:
+
+enable
+configure terminal
+hostname R2
+
+ Configuración de Interfaces
+Enlace hacia R1
+interface GigabitEthernet0/1
+ ip address 192.168.100.2 255.255.255.252
+ no shutdown
+
+ Enlace serial (hacia red central / DHCP)
+interface Serial0/0/0
+ ip address 192.168.100.10 255.255.255.252
+ clock rate 64000
+ no shutdown
+
+Segundo enlace serial
+interface Serial0/0/1
+ ip address 192.168.100.6 255.255.255.252
+ clock rate 64000
+ no shutdown
+
+Exclusión de direcciones DHCP
+no ip dhcp excluded-address 192.168.32.1
+no ip dhcp excluded-address 192.168.32.2
+no ip dhcp excluded-address 192.168.32.3
+no ip dhcp excluded-address 192.168.32.4
+no ip dhcp excluded-address 192.168.32.5
+no ip dhcp excluded-address 192.168.32.6 192.168.32.14
+ip dhcp excluded-address 192.168.30.1 192.168.30.10
+ip dhcp excluded-address 192.168.50.1 192.168.50.10
+ip dhcp excluded-address 192.168.99.1 192.168.99.10
+
+Configuración de DHCP
+VLAN 300
+ip dhcp pool VLAN300
+ network 192.168.30.0 255.255.255.0
+ default-router 192.168.30.1
+ dns-server 192.168.32.5
+VLAN 500
+ip dhcp pool VLAN500
+ network 192.168.50.0 255.255.255.0
+ default-router 192.168.50.1
+ dns-server 192.168.32.5
+ VLAN 999
+ip dhcp pool VLAN999
+ network 192.168.99.0 255.255.255.0
+ default-router 192.168.99.1
+ dns-server 192.168.32.5
+
+Rutas estáticas
+ip route 192.168.30.0 255.255.255.0 192.168.100.1
+ip route 192.168.30.0 255.255.255.0 192.168.100.9
+
+ip route 192.168.50.0 255.255.255.0 192.168.100.1
+ip route 192.168.50.0 255.255.255.0 192.168.100.9
+
+ip route 192.168.99.0 255.255.255.0 192.168.100.1
+ip route 192.168.99.0 255.255.255.0 192.168.100.9
+
+ip route 192.168.32.0 255.255.255.0 192.168.100.5
+
+ Configuración de seguridad
+ Dominio
+ip domain-name campus.local
+
+ Claves RSA (SSH)
+crypto key generate rsa general-keys
+
+Cuando te pregunte:
+
+1024
+
+ Usuarios
+username 20250023 privilege 1 secret cisco123
+username opelegrino privilege 15 secret cisco123
+
+ Acceso remoto (SSH)
+line vty 0 4
+ transport input ssh
+ login local
+
+Seguridad adicional
+ip ssh version 2
+service password-encryption
+enable secret cisco123
+
+ Consola
+line console 0
+ password cisco123
+ login

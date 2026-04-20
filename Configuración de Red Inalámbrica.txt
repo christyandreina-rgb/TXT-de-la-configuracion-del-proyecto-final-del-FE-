@@ -1,0 +1,118 @@
+Configuración de Red Inalámbrica (WLC + DHCP + DNS)
+
+Servidor (DNS / WEB / DHCP)
+
+IP: 192.168.32.5
+Gateway: 192.168.32.1
+DNS: 192.168.32.5
+
+Servicios:
+DNS: ON
+DHCP: Configurado
+Pool:
+Gateway: 192.168.32.1
+DNS: 192.168.32.5
+Rango: hasta 253 hosts
+
+WLC (Wireless LAN Controller)
+IP: 192.168.32.4
+Máscara: 255.255.255.0
+Gateway: 192.168.32.1
+DNS: 192.168.32.5
+Acceso al WLC
+
+Desde un navegador web:
+
+https://192.168.32.4
+
+ Credenciales:
+
+Usuario: admin
+Contraseña: Cisco123
+
+Configuración AAA (RADIUS)
+AAA: ON
+Client Name: wic
+IP Cliente: 192.168.32.4
+Puerto: 1812
+Secret: cisco123
+
+ Usuario:
+Usuario: Christy
+Contraseña: cisco123
+ Access Points (AP)
+ AP-BIBLIOTECA
+Activar DHCP en Config
+ AP-LOBBY
+Activar DHCP en Config
+PCs
+
+ 
+
+Tener DHCP activado
+Configuración de WLANs
+
+Se crean 3 redes inalámbricas:
+
+Duarte
+Mella
+Sánchez
+
+ Todas con:
+
+Password: cisco123
+ Seguridad WLAN
+
+En cada WLAN:
+
+Security: WPA + WPA2
+WPA Policy: 
+AAA Server: 192.168.32.5
+
+ Advanced:
+ FlexConnect Local Switching
+Local Authentication
+
+Grupos de AP (AP Groups)
+ Grupo 1: DUARTE-MELLA
+WLANs: Duarte + Mella
+AP asignado: AP-LOBBY
+
+ Grupo 2: DUARTE-SANCHEZ
+WLANs: Duarte + Sánchez
+AP asignado: AP-BIBLIOTECA
+
+ Asignación de AP
+AP-LOBBY → Grupo DUARTE-MELLA
+AP-BIBLIOTECA → Grupo DUARTE-SANCHEZ
+
+Prueba en PC
+
+Configuración manual (PCs Duarte)
+IP: 192.168.32.25
+Gateway: 192.168.32.1
+DNS: 192.168.32.5
+
+Sanchez 
+IP: 192.168.32.28
+Gateway: 192.168.32.1
+DNS: 192.168.32.5
+
+Mella
+192.168.32.30
+Gateway: 192.168.32.1
+DNS: 192.168.32.5
+
+
+Conexión WiFi:
+SSID: Duarte
+Password: cisco123
+Seguridad: WPA2
+
+SSID: Sanchez
+Password: cisco123
+Seguridad: WPA2
+
+SSID: Mella
+Password: cisco123
+Seguridad: WPA2
